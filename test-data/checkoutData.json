@@ -1,0 +1,12 @@
+{
+  "validCheckout": {
+    "firstName": "Hasnain",
+    "lastName": "Shaikh",
+    "postalCode": "400703",
+    "productName": "Sauce Labs Backpack",
+    "expectedConfirmation": "Thank you for your order!"
+  },
+  "errorMessages": {
+    "lockedOut": "Sorry, this user has been locked out"
+  }
+}
