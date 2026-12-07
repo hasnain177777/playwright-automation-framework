@@ -32,12 +32,15 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          STANDARD_USER: ${{ secrets.STANDARD_USER }}
-          LOCKED_USER: ${{ secrets.LOCKED_USER }}
-          PASSWORD: ${{ secrets.PASSWORD }}
-        run: npm test
+      run: npx playwright test --project=chromium --project=wotr-chromium
+      env:
+        BASE_URL: ${{ secrets.BASE_URL }}
+        STANDARD_USER: ${{ secrets.STANDARD_USER }}
+        LOCKED_USER: ${{ secrets.LOCKED_USER }}
+        PASSWORD: ${{ secrets.PASSWORD }}
+        WOTR_URL: ${{ secrets.WOTR_URL }}
+        WOTR_ORG_EMAIL: ${{ secrets.WOTR_ORG_EMAIL }}
+        WOTR_ORG_PASSWORD: ${{ secrets.WOTR_ORG_PASSWORD }}
 
       - name: Upload Playwright HTML Report
         uses: actions/upload-artifact@v4

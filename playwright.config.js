@@ -33,27 +33,35 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
-  projects: [
-
+ projects: [
+    // 1. SauceDemo Projects
     {
       name: 'setup',
-      testMatch: /.*\.setup\.js/,
+      testMatch: /auth\.setup\.js/,
     },
-
-    
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      testIgnore: /.*wotr.*/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/user.json',
+      },
+      dependencies: ['setup'],
     },
 
+    // 2. WOTR Staging Projects
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      name: 'wotr-setup',
+      testMatch: /wotr\.setup\.js/,
     },
-
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      name: 'wotr-chromium',
+      testMatch: /tests\/wotr\/.*\.spec\.js/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/wotr-org.json',
+      },
+      dependencies: ['wotr-setup'],
     },
   ],
 });
