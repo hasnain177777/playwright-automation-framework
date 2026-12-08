@@ -34,6 +34,30 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
  projects: [
+
+  // 3. WOTR RRC Console Projects
+    {
+      name: 'rrc-setup',
+      testMatch: /rrc\.setup\.js/,
+    },
+    {
+      name: 'rrc-chromium',
+      testMatch: /tests\/wotr\/rrc-.*\.spec\.js/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/wotr-rrc.json',
+      },
+      dependencies: ['rrc-setup'],
+    },
+    // 4. WOTR FPO Console Project (Uses captured DB-OTP storageState)
+    {
+      name: 'fpo-chromium',
+      testMatch: /tests\/wotr\/fpo-.*\.spec\.js/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/wotr-fpo.json',
+      },
+    },
     // 1. SauceDemo Projects
     {
       name: 'setup',
